@@ -1,7 +1,11 @@
 export const CERT_ID_REGEX = /^RP-[0-9A-HJKMNP-TV-Z]{12}$/;
 
 export function normalizeCertId(value) {
-  return String(value || "").trim().toUpperCase();
+  return String(value || "")
+    .replace(/[\u2010-\u2015\u2212]/g, "-")
+    .replace(/\s+/g, "")
+    .trim()
+    .toUpperCase();
 }
 
 export function isValidCertIdFormat(value) {

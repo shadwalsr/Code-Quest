@@ -2,13 +2,14 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { PublicLayout } from "../components/Layout.jsx";
 import { StatusBanner } from "../components/StatusBanner.jsx";
+import { CertificatePreviewCard } from "../components/CertificatePreviewCard.jsx";
 import { Badge } from "../components/ui/Badge.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { Icon } from "../components/ui/Icon.jsx";
 import { useToast } from "../components/ui/Toast.jsx";
 import { api } from "../lib/api.js";
 import { config } from "../lib/config.js";
-import { sha256File } from "../lib/crypto.js";
+import { normalizeCertId, sha256File } from "../lib/crypto.js";
 
 const PREVIEW_RECORDS = {
   "RP-2026-849201": {
@@ -36,7 +37,11 @@ const PREVIEW_RECORDS = {
 };
 
 export default function Result() {
-  const { certId } = useParams();
+  const { certId: rawCertId } = useParams();
+  const normalizedCertId = normalizeCertId(rawCertId);
+  const certId = /^RP-[0-9A-HJKMNP-TV-Z]{12}$/.test(normalizedCertId)
+    ? normalizedCertId
+    : String(rawCertId || "").trim();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const { showToast } = useToast();
@@ -129,6 +134,11 @@ export default function Result() {
     showToast("Certificate ID copied.");
   }
 
+  function handleCopyLink() {
+    navigator.clipboard?.writeText(window.location.href);
+    showToast("Verification link copied.");
+  }
+
   const result = data?.result || "NOT_FOUND";
   const cert = data?.certificate;
   const pdfChecked = data?.fileMatch !== null && data?.fileMatch !== undefined;
@@ -182,6 +192,15 @@ export default function Result() {
         {!loading && !error && data && (
           <>
             <StatusBanner result={result} />
+
+            {cert && (
+              <CertificatePreviewCard
+                cert={cert}
+                result={result}
+                revokedReason={data.revokedReason}
+                onCopyLink={handleCopyLink}
+              />
+            )}
 
             {data.isPreview && (
               <p className="rounded-lg border border-[#27272A] bg-[#111113] px-3.5 py-2 text-xs text-[#A1A1AA]">

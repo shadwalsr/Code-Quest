@@ -81,6 +81,8 @@ describe("makeCertId and normalizeCertId", () => {
 
   it("normalizes lowercase/spaced IDs and rejects invalid ones", () => {
     assert.equal(normalizeCertId("  rp-7k2m9qx4tb3h "), "RP-7K2M9QX4TB3H");
+    assert.equal(normalizeCertId("RP- 7K2M9QX4TB3H"), "RP-7K2M9QX4TB3H");
+    assert.equal(normalizeCertId("RP\u2013 7K2M9QX4TB3H"), "RP-7K2M9QX4TB3H");
     assert.equal(normalizeCertId("RP-7K2M9QX4TB3I"), null); // I excluded in Crockford
     assert.equal(normalizeCertId("RP-7K2M9QX4TB3L"), null); // L excluded
     assert.equal(normalizeCertId("RP-7K2M9QX4TB3O"), null); // O excluded

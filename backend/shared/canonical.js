@@ -52,13 +52,18 @@ export function makeCertId() {
 }
 
 /**
- * Trim and uppercase a certificate ID; return null if it fails CERT_ID_REGEX.
+ * Trim, strip accidental whitespace, normalize Unicode dashes, and uppercase a certificate ID;
+ * return null if it fails CERT_ID_REGEX.
  */
 export function normalizeCertId(input) {
   if (typeof input !== "string") {
     return null;
   }
-  const normalized = input.trim().toUpperCase();
+  const normalized = input
+    .replace(/[\u2010-\u2015\u2212]/g, "-")
+    .replace(/\s+/g, "")
+    .trim()
+    .toUpperCase();
   return CERT_ID_REGEX.test(normalized) ? normalized : null;
 }
 
