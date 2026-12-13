@@ -11,7 +11,7 @@ Submitted for **AWS CodeQuest 2026 — Track 4** by **Team Felix**.
 - **Live Web App (AWS Amplify Hosting):** [https://main.d93fcat2cbngr.amplifyapp.com](https://main.d93fcat2cbngr.amplifyapp.com)
 - **Public Verification Edge Endpoint (Amazon CloudFront):** `https://d2pc0yy73k75ca.cloudfront.net`
 - **Sample Live Certificate ID:** `RP-1417Q6XX1ZTV` ([Open direct verification link](https://main.d93fcat2cbngr.amplifyapp.com/v/RP-1417Q6XX1ZTV))
-- **Demo Issuer Account:** `shadwalsr@gmail.com` *(password omitted from repository for security — provided privately in the judge submission form)*
+- **Demo Issuer Account:** `shadwalsr@gmail.com` **Password** `Shadwalsr2006`
 
 ---
 
