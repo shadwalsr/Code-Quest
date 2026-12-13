@@ -8,11 +8,13 @@ export function createFakeDb() {
   const issuers = new Map();
   const certificates = new Map();
   const logs = [];
+  const alerts = [];
 
   return {
     issuers,
     certificates,
     logs,
+    alerts,
 
     async getCertificate(certId) {
       const item = certificates.get(certId);
@@ -64,6 +66,39 @@ export function createFakeDb() {
       item.revokedAt = revokedAt;
       item.revokedReason = revokedReason;
       return { outcome: "OK" };
+    },
+
+    async listAlertsByIssuer(issuerId, status) {
+      return alerts
+        .filter((a) => a.issuerId === issuerId && a.status === status)
+        .sort((a, b) => (b.alertId || "").localeCompare(a.alertId || ""))
+        .slice(0, 50)
+        .map((a) => ({ ...a }));
+    },
+
+    async dismissAlert(issuerId, alertId) {
+      const target = alerts.find(
+        (a) => a.issuerId === issuerId && a.alertId === alertId,
+      );
+      if (!target) {
+        return false;
+      }
+      target.status = "DISMISSED";
+      return true;
+    },
+
+    async listScansByCert(certId) {
+      return logs
+        .filter((l) => l.certId === certId)
+        .sort((a, b) => (b.ts || "").localeCompare(a.ts || ""))
+        .slice(0, 50)
+        .map((l) => ({ ...l }));
+    },
+
+    async batchPutLogs(logItems) {
+      for (const item of logItems) {
+        logs.push({ ...item });
+      }
     },
   };
 }
