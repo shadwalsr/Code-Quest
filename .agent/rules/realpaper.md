@@ -31,7 +31,7 @@ Project AWS Region: `ap-southeast-2` (Sydney), AWS CLI profile `code-quest` (new
 10. Code style: small files, clear names, comments that explain WHY. No clever tricks. A beginner must be able to read it.
 11. After every task, end with: (a) list of files created/changed, (b) a 5-line plain-English explanation,
     (c) the exact commands I should run to test it.
-12. UI style: white background, indigo accent, rounded-xl cards, large status banners, mobile-first, accessible
+12. UI style: black/charcoal theme (`#09090B` main background, `#111113` sidebar, `#18181B` dashboard cards), electric blue `#60A5FA` for buttons, `#FAFAFA` headings, `#A1A1AA` body text; status badges strictly `#34D399` emerald ONLY for verified certificates, `#F87171` red for invalid/tampered, `#FBBF24` amber for pending/revoked; rounded-xl cards, large status banners, mobile-first, accessible
     (labels, contrast, focus states). Plain-English copy.
 13. Scan logs (`VerificationLogs`): store only `ts, certId, issuerId, result, method, city, country, region, lat, lon, synthetic, ttl`.
     NEVER store an IP address or user agent. TTL 30 days. Log ONLY certificates that exist (never `NOT_FOUND`). Public/issuer API responses never return lat/lon.
