@@ -1,3 +1,13 @@
+# Agent instructions
+Before doing ANY task in this workspace:
+1. Read PROJECT_CONTEXT.md fully. It holds the event rules, judging rubric, my skill level, cost and security constraints, and how you must work with me.
+2. Read PROGRESS.md to see the current phase, decisions, AWS resources and open errors.
+3. Do not start coding until the idea is chosen and the architecture is approved (see PROGRESS.md).
+4. After completing each task, update PROGRESS.md (checklist, AWS resources, env variable names, errors log, interview Q&A).
+5. Never write secrets, keys or .env contents into any file or commit.
+
+---
+
 # AWS Guidance for the new AWS experience
 
 This user has signed up for the new AWS experience. This experience lets you
@@ -99,7 +109,7 @@ instructions take precedence.
 
 ### Help level
 
-- help_level (required): LOW, MEDIUM, or HIGH. While a user is building, you
+- help_level (required): HIGH (saved per user preference). While a user is building, you
   MUST ask the user: "How much guidance would you like from me? Low (I only flag
   security risks), medium (I ask a couple of clarifying questions if something
   seems off), or high (I explain what I'm doing, suggest alternatives, and flag
